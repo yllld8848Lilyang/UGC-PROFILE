@@ -65,6 +65,13 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 </header>
 
 <style>
+.tintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.polaroid{margin:0;background:#fff;padding:14px 14px 0;border-radius:6px;box-shadow:0 24px 40px -24px #4a2e1bb0;transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);position:relative}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:#bfdde8cc;transform:rotate(-3deg)}
+.polaroid.rv.in{transform:rotate(2.5deg)}.polaroid.rv.in:hover{transform:rotate(0) scale(1.02)}
+.polaroid img{display:block;width:100%;border-radius:3px}
+.polaroid figcaption{font:600 20px Fredoka,sans-serif;text-align:center;padding:12px 0 14px;color:var(--ink)}
+@media(max-width:900px){.tintro{grid-template-columns:1fr}}
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
 .card{background:var(--paper);border:6px solid #fff8e6;border-radius:22px;padding:26px 22px;box-shadow:0 16px 30px -20px #4a2e1b99;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .card:hover{transform:translateY(-6px) rotate(var(--tilt,-1.5deg))}
@@ -79,8 +86,11 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 @media(max-width:520px){.team{grid-template-columns:1fr}}
 </style>
 <section class="band" id="team"><div class="wrap">
-  <h2 class="rv">Meet the team</h2>
-  <p class="lede rv">Four creators, one studio. We plan, film, edit and pitch every video ourselves.</p>
+  <div class="tintro">
+    <div><h2 class="rv">Meet the team</h2>
+    <p class="lede rv">Four creators, one studio. We plan, film, edit and pitch every video ourselves – from first outreach email to final cut.</p></div>
+    <figure class="polaroid rv"><img src="i/team-group.jpg" alt="The FUSION team: mini, Yang Li, Emily and Mahak"><figcaption>The FUSION crew in Leeds</figcaption></figure>
+  </div>
   <div class="team" id="teamGrid"></div>
 </div></section>
 
