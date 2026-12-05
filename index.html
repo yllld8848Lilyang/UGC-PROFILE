@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSION UGC Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, confident – a small creative studio from Leeds.
+   IDEA: a sticker scrapbook – every piece of work is a sticker pressed onto butter-yellow paper.
+   PICTURE: stills from our own videos trail the cursor across the hero like stickers being placed.
+   COLOUR and TYPE: butter paper, burnt orange, cocoa ink, sky blue (from the FUSION logo); Fredoka + Nunito.
+   LAYOUT: one long scroll – hero, team, work by category, AI, feedback, results, services, contact. */
+:root{color-scheme:light;--bg:light-dark(#fbefd0,#24170e);--paper:light-dark(#fff8e6,#33231a);--ink:light-dark(#4a2e1b,#f7e6c4);--soft:light-dark(#7a5a40,#d4b892);--or:light-dark(#c8662b,#f08a4b);--sky:light-dark(#bfdde8,#3d5a66);--line:light-dark(#ead7ac,#4a3424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px);color:var(--or)}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:62ch;margin:14px 0 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:50;background:var(--or);color:#fff8e6;display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#loader.out{transform:translateY(-100%)}
+#loader .n{font:700 clamp(90px,18vw,220px)/1 Fredoka,sans-serif;letter-spacing:-.02em}
+#loader .s{position:absolute;bottom:6vh;left:0;right:0;text-align:center;font-weight:800;letter-spacing:.02em}
+</style>
+<div id="loader" aria-hidden="true"><div class="n" id="pct">0%</div><div class="s">FUSION · UGC &amp; creative studio · Leeds</div></div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font:600 22px Fredoka,sans-serif;color:var(--or);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 4px}nav a:hover{color:var(--or)}
+.hero{position:relative;min-height:calc(100vh - 56px);display:grid;place-items:center;text-align:center;overflow:hidden;cursor:crosshair;padding:40px 16px}
+.hero .t{position:relative;z-index:2;pointer-events:none}
+.hero img.logo{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px -18px #4a2e1b80;margin-bottom:18px}
+.hero h1{font-size:clamp(76px,15vw,200px);color:var(--or);letter-spacing:-.02em}
+.hero .sub{font:600 clamp(22px,2.6vw,32px)/1.2 Fredoka,sans-serif;margin-top:6px}
+.hero p{max-width:46ch;margin:14px auto 0;color:var(--soft);font-size:19px}
+.hero .hint{margin-top:22px;font-size:14px;font-weight:800;color:var(--or)}
+.trail{position:absolute;z-index:1;width:150px;border:7px solid #fff8e6;border-radius:14px;box-shadow:0 14px 28px -14px #4a2e1b99;pointer-events:none;transform:translate(-50%,-50%) scale(.4) rotate(var(--r));opacity:0;animation:pop 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+.trail.wide{width:230px}
+@keyframes pop{12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}70%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-40%) scale(.85) rotate(var(--r))}}
+</style>
+<nav><div class="wrap"><b>FUSION</b><a href="#team">Team</a><a href="#work">Our work</a><a href="#ai">AI</a><a href="#feedback">Feedback</a><a href="#results">Results</a><a href="#contact">Contact</a></div></nav>
+<header class="hero" id="hero">
+  <div class="t">
+    <img class="logo" src="i/logo.jpg" alt="FUSION logo">
+    <h1>FUSION</h1>
+    <div class="sub">UGC &amp; creative studio</div>
+    <p>From local finds to everyday products – authentic short videos your customers trust.</p>
+    <div class="hint">Leeds, UK · move your cursor or click anywhere</div>
+  </div>
+</header>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.card{background:var(--paper);border:6px solid #fff8e6;border-radius:22px;padding:26px 22px;box-shadow:0 16px 30px -20px #4a2e1b99;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px) rotate(var(--tilt,-1.5deg))}
+.team .card:nth-child(even){--tilt:1.5deg}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 28px Fredoka,sans-serif;color:#fff8e6;background:var(--or);margin-bottom:14px}
+.team .card:nth-child(2) .av{background:#d98b4e}.team .card:nth-child(3) .av{background:#7aa9ba}.team .card:nth-child(4) .av{background:#a8551b}
+.card h3{font-size:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:14px;font-weight:800;background:var(--sky);color:var(--ink);border-radius:99px;padding:4px 11px}
+.tag.lead{background:var(--or);color:#fff8e6}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.team{grid-template-columns:1fr}}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <h2 class="rv">Meet the team</h2>
+  <p class="lede rv">Four creators, one studio. We plan, film, edit and pitch every video ourselves.</p>
+  <div class="team" id="teamGrid"></div>
+</div></section>
+
+<style>
+#work{background:var(--paper)}
+.types{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.types span{font-weight:800;font-size:15px;border:2px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--bg)}
+.types span.done{border-color:var(--or)}
+.types span i{font-style:normal;color:var(--or);margin-right:6px}
+.cat{margin-top:56px}.cat h3{font-size:30px;margin-bottom:6px}.cat .lede{margin-top:4px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px}
+.vid{position:relative}
+.frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:6px solid #fff8e6;background:#4a2e1b;box-shadow:0 18px 30px -20px #4a2e1bb0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vid:nth-child(odd) .frame{--tilt:-1.6deg}.vid:nth-child(even) .frame{--tilt:1.6deg}
+.vid:hover .frame{transform:translateY(-6px) rotate(var(--tilt))}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{background:#000;object-fit:contain}
+.play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;border:0;background:#fff8e6;color:var(--or);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -6px #0007;transition:transform .25s}
+.play:hover,.play:focus-visible{transform:scale(1.1)}.play:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.play svg{width:26px;margin-left:4px}
+.soon{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,var(--bg) 0 14px,var(--paper) 14px 28px);color:var(--soft);font:600 22px Fredoka,sans-serif;padding:20px;border-style:dashed;border-color:var(--line)}
+.cap{margin-top:14px}
+.cap .ty{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.03em;background:var(--or);color:#fff8e6;border-radius:8px;padding:3px 9px}
+.cap .br{font-weight:800;margin-top:8px;line-height:1.3}
+.cap .by{color:var(--soft);font-size:15px;margin-top:2px}
+@media(max-width:900px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2 class="rv">Our work</h2>
+  <p class="lede rv">Every portfolio video is labelled with its UGC type. Press play on any sticker.</p>
+  <div class="types rv" id="types"></div>
+  <div class="cat"><h3 class="rv">Everyday products</h3><p class="lede rv">Problems international students meet every day, solved on camera.</p><div class="grid" id="g1"></div></div>
+  <div class="cat"><h3 class="rv">Leeds local businesses</h3><p class="lede rv">Independent shops we visited, filmed and pitched in person.</p><div class="grid three" id="g2"></div></div>
+</div></section>
+
+<style>
+.ai{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:36px}
+.wide{aspect-ratio:16/9;border-radius:20px}
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.step b{font:700 44px/1 Fredoka,sans-serif;color:var(--or)}
+.step h4{margin:2px 0 4px;font:600 22px Fredoka,sans-serif}.step p{margin:0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.shot{background:var(--paper);border:6px solid #fff8e6;border-radius:16px;overflow:hidden;box-shadow:0 16px 28px -20px #4a2e1b99;cursor:zoom-in;padding:0;text-align:left;color:inherit;font:inherit;transition:transform .35s}
+.shot:hover{transform:translateY(-5px) rotate(-1deg)}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.shot span{display:block;padding:10px 14px;font-weight:800;font-size:15px}
+.note{margin-top:26px;font-weight:700;color:var(--soft)}
+@media(max-width:900px){.ai{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+.sub2{margin-top:56px}.sub2 h3,.rev h3,.sub3{font-size:30px}.sub3{margin-top:56px}
+.chars{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.chars .shot img{aspect-ratio:auto;height:300px;object-fit:contain;background:#f6f0e4}.chars .shot:last-child img{object-fit:cover}
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:center;margin-top:56px}
+.rev .shot img{aspect-ratio:16/9.2;object-position:center}
+.vers{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.vers span{font-weight:800;border:2px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--soft)}.vers .now{background:var(--or);border-color:var(--or);color:#fff8e6}
+.shots{margin-top:22px}
+@media(max-width:900px){.chars,.rev{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ai"><div class="wrap">
+  <h2 class="rv">AI in our work</h2>
+  <p class="lede rv">All AI work on this page was created by Yang Li – from the first brief to the final AI-generated ad for The Biskery.</p>
+  <div class="ai">
+    <div class="vid rv" id="aiVid"></div>
+    <div class="steps rv">
+      <div class="step"><b>1</b><div><h4>Brief &amp; concept</h4><p>Planned the story, mood and shot list with AI as a step-by-step "director".</p></div></div>
+      <div class="step"><b>2</b><div><h4>Characters</h4><p>Created the heroine and her grandmother from text prompts as character sheets – front, side, back and close-ups – so they look the same in every shot.</p></div></div>
+      <div class="step"><b>3</b><div><h4>Scenes</h4><p>Built the shop, oven and biscuit-printing scenes from reference photos we took on our visit to The Biskery.</p></div></div>
+      <div class="step"><b>4</b><div><h4>Video &amp; edit</h4><p>Turned the shots into clips and edited the final 38-second cut with the shop's real logo and website.</p></div></div>
+      <div class="tools"><span class="tag">Claude</span><span class="tag">ChatGPT</span><span class="tag">LibTV</span><span class="tag">Seedream 5.5</span><span class="tag">Seedance</span></div>
+    </div>
+  </div>
+  <div class="sub2 rv"><h3>Character design</h3><p class="lede">Both characters were generated from written descriptions, then kept as reference sheets so every scene used the same face, hair and clothes.</p></div>
+  <div class="chars">
+    <button class="shot rv" data-full="i/char-girl.jpg"><img src="i/char-girl.jpg" alt="Character sheet of the heroine in a green coat and yellow scarf"><span>The heroine – green coat, yellow scarf, text-to-image</span></button>
+    <button class="shot rv" data-full="i/char-gran.jpg"><img src="i/char-gran.jpg" alt="Character sheet of the grandmother from front, side, back and close-up"><span>The grandmother – front, side, back and close-ups</span></button>
+    <button class="shot rv" data-full="i/char-memory.jpg"><img src="i/char-memory.jpg" alt="Childhood memory scene of the heroine baking with her grandmother"><span>The childhood memory – the same grandmother in a scene</span></button>
+  </div>
+  <div class="rev">
+    <div class="rv"><h3>Four versions to get it right</h3>
+      <p class="lede">The ad went through four versions. Some AI images had flaws, some shots would not join into a smooth sequence, and in places a character looked different from one shot to the next. Each time I regenerated those shots and checked them against the character sheets and our real footage, until the story ran smoothly.</p>
+      <div class="vers"><span>v1</span><span>v2</span><span>v3</span><span class="now">v4 · final</span></div>
+    </div>
+    <button class="shot rv" data-full="i/libtv-canvas.jpg"><img src="i/libtv-canvas.jpg" alt="LibTV canvas linking character sheets, scene images and video clips"><span>The LibTV canvas: character sheets, scene images and clips linked shot by shot</span></button>
+  </div>
+  <h3 class="rv sub3">Behind the scenes</h3>
+  <div class="shots" id="shots"></div>
+  <p class="note rv">The FUSION logo and Instagram bio were also designed with AI by Yang Li.</p>
+</div></section>
+
+<style>
+#feedback{background:var(--sky)}
+.fb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:30px}
+blockquote{margin:0;background:var(--paper);border-radius:26px;padding:clamp(26px,4vw,48px);font:500 clamp(22px,2.4vw,30px)/1.35 Fredoka,sans-serif;box-shadow:0 20px 40px -26px #4a2e1bb0;position:relative}
+blockquote::before{content:"\201C";position:absolute;top:-30px;left:24px;font:700 110px/1 Fredoka,sans-serif;color:var(--or)}
+blockquote p{margin:0 0 14px}
+blockquote footer{font:800 16px Nunito,sans-serif;color:var(--soft);margin-top:18px}
+.fb img{width:100%;max-width:420px;justify-self:center;border:6px solid #fff8e6;border-radius:18px;box-shadow:0 20px 40px -26px #4a2e1bb0;transform:rotate(2deg)}
+@media(max-width:900px){.fb{grid-template-columns:1fr}}
+</style>
+<section class="band" id="feedback"><div class="wrap">
+  <h2 class="rv">Client feedback</h2>
+  <div class="fb">
+    <blockquote class="rv">
+      <p>"I really love the AI video, it made me a bit emotional!"</p>
+      <p>"The UGC video is great, too! It's nice and short and vibrant and joyful. It gives a good overview of what we do at The Biskery, and how we do it."</p>
+      <footer>Manager, The Biskery (Leeds bakery) · client secured and filmed by Yang Li</footer>
+    </blockquote>
+    <img class="rv" src="i/shot-email.jpg" alt="Email from The Biskery manager with feedback on both videos">
+  </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stat{background:var(--paper);border-radius:22px;padding:26px 20px;text-align:center;border:6px solid #fff8e6;box-shadow:0 16px 30px -22px #4a2e1b99}
+.stat b{display:block;font:700 clamp(40px,4.6vw,60px)/1 Fredoka,sans-serif;color:var(--or)}
+.stat span{font-weight:800;color:var(--soft)}
+.rshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rshots img{width:100%;border-radius:14px;border:5px solid #fff8e6;box-shadow:0 16px 30px -22px #4a2e1b99}
+.src{margin-top:18px;font-size:15px;font-weight:700;color:var(--soft)}
+@media(max-width:900px){.res{grid-template-columns:1fr}}
+</style>
+<section class="band" id="results"><div class="wrap">
+  <h2 class="rv">Results</h2>
+  <p class="lede rv">Our travel adapter problem–solution video on the FUSION Instagram account.</p>
+  <div class="res">
+    <div class="stats rv">
+      <div class="stat"><b data-n="48622">48,622</b><span>views</span></div>
+      <div class="stat"><b data-n="34472">34,472</b><span>viewers</span></div>
+      <div class="stat"><b data-n="89.7" data-d="1" data-s="%">89.7%</b><span>non-followers</span></div>
+      <div class="stat"><b data-n="84" data-s="%">84%</b><span>aged 18–34</span></div>
+    </div>
+    <div class="rshots rv"><img src="i/shot-metrics-overview.jpg" alt="Instagram Reel insights summary"><img src="i/shot-metrics-audience.jpg" alt="Instagram Reel insights audience"></div>
+  </div>
+  <p class="src rv">Source: Instagram Reel insights, November 2026.</p>
+</div></section>
+
+<style>
+#services{background:var(--paper)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.svc .card h3{font-size:24px;margin-bottom:8px}.svc .card p{margin:0;color:var(--soft)}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2 class="rv">Services</h2>
+  <div class="svc">
+    <div class="card rv"><h3>UGC video creation</h3><p>Problem–solution, product demo, testimonial, unboxing and lifestyle videos for social media and ads.</p></div>
+    <div class="card rv"><h3>AI-assisted video production</h3><p>Concept, storyboard and AI-generated ads, checked against real footage.</p></div>
+    <div class="card rv"><h3>Local business content</h3><p>Shop visits and owner stories for independent businesses in Leeds.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--or);color:#fff8e6;text-align:center}
+#contact h2{color:#fff8e6;font-size:clamp(40px,6vw,72px)}
+#contact img{width:150px;border-radius:50%;border:6px solid #fff8e6;margin-bottom:22px}
+.ct{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-top:26px;font-weight:800;font-size:20px}
+.ct a{color:#fff8e6}
+footer.f{text-align:center;padding:22px;font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <img class="rv" src="i/logo.jpg" alt="">
+  <h2 class="rv">Let's create content your customers trust.</h2>
+  <div class="ct rv"><span>Fusion4ugc@gmail.com</span><a href="https://www.instagram.com/fusionugc/">Instagram @fusionugc</a><span>Leeds, UK</span></div>
+</div></section>
+<footer class="f">FUSION UGC studio · LUBS5483 group portfolio · 2026</footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:40;background:#24170ee6;display:none;place-items:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:90vh;border-radius:12px}
+</style>
+<div id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+
+<script>
+{
+const team=[
+  {n:'Yang Li',r:['Client outreach','Video editing','On-camera','AI video production']},
+  {n:'mini',r:['Client outreach','Video editing','On-camera']},
+  {n:'Emily',r:['Video editing','On-camera']},
+  {n:'Mahak',lead:true,r:['Team leader','Client outreach','Social media publishing']}];
+document.getElementById('teamGrid').innerHTML=team.map(t=>`<div class="card rv"><div class="av">${t.n[0].toUpperCase()}</div><h3>${t.n}</h3><div class="tags">${t.r.map((x,i)=>`<span class="tag${t.lead&&i===0?' lead':''}">${x}</span>`).join('')}</div></div>`).join('');
+
+const types=[['Problem–solution',1],['Product demo',1],['Unboxing / first impression',1],['Testimonial',1],['Lifestyle',0]];
+document.getElementById('types').innerHTML=types.map(([t,d])=>`<span class="${d?'done':''}"><i>${d?'●':'○'}</i>${t}${d?'':' · coming soon'}</span>`).join('');
+
+const ico='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>';
+const card=v=>v.soon
+ ?`<div class="vid rv"><div class="frame soon">Coming soon</div><div class="cap"><span class="ty">${v.t}</span><div class="br">${v.b}</div><div class="by">by ${v.by}</div></div></div>`
+ :`<div class="vid rv"><div class="frame${v.w?' wide':''}" data-src="v/${v.f}.mp4"><img src="i/poster-${v.f}.jpg" alt="${v.b}" loading="lazy"><button class="play" aria-label="Play ${v.b}">${ico}</button></div>${v.t?`<div class="cap"><span class="ty">${v.t}</span><div class="br">${v.b}</div><div class="by">by ${v.by}</div></div>`:''}</div>`;
+document.getElementById('g1').innerHTML=[
+  {f:'adapter',t:'PROBLEM–SOLUTION',b:'Philips travel adapter – one adapter for every socket',by:'Yang Li'},
+  {f:'magsafe',t:'PRODUCT DEMO',b:'MagSafe tripod – set up a shot in seconds',by:'Emily'},
+  {f:'too-good-to-go',t:'UNBOXING / FIRST IMPRESSION',b:'Too Good To Go – a surprise bag, first look',by:'mini'},
+  {soon:1,t:'LIFESTYLE',b:'Lifestyle video',by:'Emily'}].map(card).join('');
+document.getElementById('g2').innerHTML=[
+  {f:'biskery-visit',t:'TESTIMONIAL',b:'The Biskery (Leeds bakery) – I got my photo printed on a biscuit',by:'Yang Li'},
+  {f:'chinese-laundry',t:'PRODUCT DEMO',b:'Chinese Laundry (Leeds shop) – one store, different style',by:'mini'},
+  {soon:1,t:'TESTIMONIAL',b:'Soap',by:'Emily'}].map(card).join('');
+document.getElementById('aiVid').innerHTML=card({f:'biskery-ai',w:1,b:'AI-generated ad for The Biskery'})+'<div class="cap"><span class="ty">AI-GENERATED AD</span><div class="br">The Biskery – "A little taste of home"</div><div class="by">by Yang Li</div></div>';
+document.getElementById('shots').innerHTML=[['ai-brief','Step 1 – AI-guided brief'],['ai-storyboard','Step 2 – fixing the storyboard against real footage'],['ai-roughcut','Step 3 – rough cut and brand placement']]
+ .map(([f,c])=>`<button class="shot rv" data-full="i/shot-${f}.jpg"><img src="i/shot-${f}.jpg" alt="${c}"><span>${c}</span></button>`).join('');
+
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.play');
+  if(p){const fr=p.parentElement;document.querySelectorAll('video').forEach(v=>v.pause());
+    const v=document.createElement('video');v.src=fr.dataset.src;v.controls=true;v.playsInline=true;fr.innerHTML='';fr.appendChild(v);v.play().catch(()=>{});return}
+  const s=e.target.closest('.shot');const lb=document.getElementById('lb');
+  if(s){lb.querySelector('img').src=s.dataset.full;lb.classList.add('on');return}
+  if(e.target.closest('#lb'))lb.classList.remove('on');
+});
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);count(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){el.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),s=b.dataset.s||'',t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1400),v=n*(1-Math.pow(1-k,3));b.textContent=v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+const still=['adapter-6','biskery-visit-4','biskery-ai-2','magsafe-2','chinese-laundry-2','too-good-to-go-5','biskery-visit-5','adapter-3','biskery-ai-4','chinese-laundry-3','too-good-to-go-3','biskery-visit-2'].map(s=>'i/t-'+s+'.jpg');
+still.forEach(s=>{const i=new Image();i.src=s});
+const hero=document.getElementById('hero');let k=0,lx=0,ly=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drop(x,y){const im=document.createElement('img');const src=still[k++%still.length];im.src=src;im.className='trail'+(src.includes('biskery-ai')?' wide':'');
+  im.style.left=x+'px';im.style.top=y+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');hero.appendChild(im);im.addEventListener('animationend',()=>im.remove())}
+function move(x,y){const r=hero.getBoundingClientRect();x-=r.left;y-=r.top;if(Math.hypot(x-lx,y-ly)>Math.max(90,innerWidth/14)){drop(x,y);lx=x;ly=y}}
+if(!reduce){
+  hero.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  hero.addEventListener('click',e=>{const r=hero.getBoundingClientRect();for(let j=0;j<5;j++)setTimeout(()=>drop(e.clientX-r.left+(Math.random()*240-120),e.clientY-r.top+(Math.random()*160-80)),j*70)});
+}
+const L=document.getElementById('loader'),P=document.getElementById('pct');
+if(reduce){L.remove()}else{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1600);P.textContent=Math.round(k*100)+'%';if(k<1)requestAnimationFrame(tick);else{L.classList.add('out');setTimeout(()=>{L.remove();const r=hero.getBoundingClientRect();[[.2,.35],[.8,.3],[.28,.75],[.74,.72],[.5,.88]].forEach(([a,b],j)=>setTimeout(()=>drop(r.width*a,r.height*b),j*160))},900)}};requestAnimationFrame(tick)}
+}
+</script>
+</body>
+</html>
