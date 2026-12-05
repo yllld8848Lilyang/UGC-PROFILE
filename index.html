@@ -69,8 +69,8 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 .card{background:var(--paper);border:6px solid #fff8e6;border-radius:22px;padding:26px 22px;box-shadow:0 16px 30px -20px #4a2e1b99;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .card:hover{transform:translateY(-6px) rotate(var(--tilt,-1.5deg))}
 .team .card:nth-child(even){--tilt:1.5deg}
-.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 28px Fredoka,sans-serif;color:#fff8e6;background:var(--or);margin-bottom:14px}
-.team .card:nth-child(2) .av{background:#d98b4e}.team .card:nth-child(3) .av{background:#7aa9ba}.team .card:nth-child(4) .av{background:#a8551b}
+.av{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff8e6;box-shadow:0 10px 22px -12px #4a2e1b99;margin-bottom:16px;background:var(--sky)}
+
 .card h3{font-size:28px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font-size:14px;font-weight:800;background:var(--sky);color:var(--ink);border-radius:99px;padding:4px 11px}
@@ -282,11 +282,11 @@ footer.f{text-align:center;padding:22px;font-size:14px;color:var(--soft)}
 <script>
 {
 const team=[
-  {n:'Yang Li',r:['Client outreach','Video editing','On-camera','AI video production']},
-  {n:'mini',r:['Client outreach','Video editing','On-camera']},
-  {n:'Emily',r:['Video editing','On-camera']},
-  {n:'Mahak',lead:true,r:['Team leader','Client outreach','Social media publishing']}];
-document.getElementById('teamGrid').innerHTML=team.map(t=>`<div class="card rv"><div class="av">${t.n[0].toUpperCase()}</div><h3>${t.n}</h3><div class="tags">${t.r.map((x,i)=>`<span class="tag${t.lead&&i===0?' lead':''}">${x}</span>`).join('')}</div></div>`).join('');
+  {n:'Yang Li',p:'yangli',r:['Client outreach','Video editing','On-camera','AI video production']},
+  {n:'mini',p:'mini',r:['Client outreach','Video editing','On-camera']},
+  {n:'Emily',p:'emily',r:['Video editing','On-camera']},
+  {n:'Mahak',p:'mahak',lead:true,r:['Team leader','Client outreach','Social media publishing']}];
+document.getElementById('teamGrid').innerHTML=team.map(t=>`<div class="card rv"><img class="av" src="i/team-${t.p}.jpg" alt="${t.n}"><h3>${t.n}</h3><div class="tags">${t.r.map((x,i)=>`<span class="tag${t.lead&&i===0?' lead':''}">${x}</span>`).join('')}</div></div>`).join('');
 
 const types=[['Problem–solution',1],['Product demo',1],['Unboxing / first impression',1],['Testimonial',1],['Lifestyle',1]];
 document.getElementById('types').innerHTML=types.map(([t,d])=>`<span class="${d?'done':''}"><i>${d?'●':'○'}</i>${t}${d?'':' · coming soon'}</span>`).join('');
