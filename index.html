@@ -39,25 +39,27 @@ h2{font-size:clamp(34px,4.4vw,52px);color:var(--or)}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
 nav b{font:600 22px Fredoka,sans-serif;color:var(--or);margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 4px}nav a:hover{color:var(--or)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 4px}nav a:hover{color:var(--or)}nav a.ig{background:var(--or);color:#fff8e6;border-radius:99px;padding:8px 16px}nav a.ig:hover{color:#fff8e6;opacity:.9}
 .hero{position:relative;min-height:calc(100vh - 56px);display:grid;place-items:center;text-align:center;overflow:hidden;cursor:crosshair;padding:40px 16px}
-.hero .t{position:relative;z-index:2;pointer-events:none}
+.hero .t{position:relative;z-index:2;pointer-events:none}.hero .t .links{pointer-events:auto}
 .hero img.logo{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px -18px #4a2e1b80;margin-bottom:18px}
 .hero h1{font-size:clamp(76px,15vw,200px);color:var(--or);letter-spacing:-.02em}
 .hero .sub{font:600 clamp(22px,2.6vw,32px)/1.2 Fredoka,sans-serif;margin-top:6px}
 .hero p{max-width:46ch;margin:14px auto 0;color:var(--soft);font-size:19px}
+.hero .links{position:relative;z-index:3;pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:22px}.hero .links a{font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none}.hero .links a:hover{border-color:var(--or);color:var(--or)}
 .hero .hint{margin-top:22px;font-size:14px;font-weight:800;color:var(--or)}
 .trail{position:absolute;z-index:1;width:150px;border:7px solid #fff8e6;border-radius:14px;box-shadow:0 14px 28px -14px #4a2e1b99;pointer-events:none;transform:translate(-50%,-50%) scale(.4) rotate(var(--r));opacity:0;animation:pop 1.5s cubic-bezier(.2,.8,.2,1) forwards}
 .trail.wide{width:230px}
 @keyframes pop{12%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}70%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}100%{opacity:0;transform:translate(-50%,-40%) scale(.85) rotate(var(--r))}}
 </style>
-<nav><div class="wrap"><b>FUSION</b><a href="#team">Team</a><a href="#work">Our work</a><a href="#ai">AI</a><a href="#feedback">Feedback</a><a href="#results">Results</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>FUSION</b><a href="#team">Team</a><a href="#work">Our work</a><a href="#ai">AI</a><a href="#brands">Brands</a><a href="#feedback">Feedback</a><a href="#results">Results</a><a href="#contact">Contact</a><a class="ig" href="https://www.instagram.com/fusionugc/" target="_blank" rel="noopener">Instagram</a></div></nav>
 <header class="hero" id="hero">
   <div class="t">
     <img class="logo" src="i/logo.jpg" alt="FUSION logo">
     <h1>FUSION</h1>
     <div class="sub">UGC &amp; creative studio</div>
     <p>From local finds to everyday products – authentic short videos your customers trust.</p>
+    <div class="links"><a href="https://www.instagram.com/fusionugc/" target="_blank" rel="noopener">Instagram @fusionugc</a><a href="mailto:Fusion4ugc@gmail.com">Fusion4ugc@gmail.com</a></div>
     <div class="hint">Leeds, UK · move your cursor or click anywhere</div>
   </div>
 </header>
@@ -90,7 +92,7 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 .types span i{font-style:normal;color:var(--or);margin-right:6px}
 .cat{margin-top:56px}.cat h3{font-size:30px;margin-bottom:6px}.cat .lede{margin-top:4px;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
-.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
 .vid{position:relative}
 .frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:6px solid #fff8e6;background:#4a2e1b;box-shadow:0 18px 30px -20px #4a2e1bb0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .vid:nth-child(odd) .frame{--tilt:-1.6deg}.vid:nth-child(even) .frame{--tilt:1.6deg}
@@ -105,14 +107,14 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 .cap .ty{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.03em;background:var(--or);color:#fff8e6;border-radius:8px;padding:3px 9px}
 .cap .br{font-weight:800;margin-top:8px;line-height:1.3}
 .cap .by{color:var(--soft);font-size:15px;margin-top:2px}
-@media(max-width:900px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="work"><div class="wrap">
   <h2 class="rv">Our work</h2>
   <p class="lede rv">Every portfolio video is labelled with its UGC type. Press play on any sticker.</p>
   <div class="types rv" id="types"></div>
   <div class="cat"><h3 class="rv">Everyday products</h3><p class="lede rv">Problems international students meet every day, solved on camera.</p><div class="grid" id="g1"></div></div>
-  <div class="cat"><h3 class="rv">Leeds local businesses</h3><p class="lede rv">Independent shops we visited, filmed and pitched in person.</p><div class="grid three" id="g2"></div></div>
+  <div class="cat"><h3 class="rv">Leeds local businesses</h3><p class="lede rv">Independent shops we visited, filmed and pitched in person.</p><div class="grid two" id="g2"></div></div>
 </div></section>
 
 <style>
@@ -171,6 +173,29 @@ nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;paddi
 </div></section>
 
 <style>
+.brands{background:var(--bg)}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.logo{background:#fff;border:6px solid #fff8e6;border-radius:20px;box-shadow:0 16px 30px -22px #4a2e1b99;padding:18px;display:flex;align-items:center;justify-content:center;height:200px;transition:transform .35s}
+.logo:hover{transform:translateY(-5px) rotate(-1deg)}
+.logo img{max-width:100%;max-height:150px;object-fit:contain}.logo.photo{padding:0;overflow:hidden}.logo.photo img{width:100%;height:100%;object-fit:cover;max-height:none}
+.logos+.lede{font-size:15px}
+.prod{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:700px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band brands" id="brands"><div class="wrap">
+  <h2 class="rv">Local businesses we've worked with</h2>
+  <p class="lede rv">Independent Leeds businesses we contacted, visited and filmed for.</p>
+  <div class="logos">
+    <div class="logo rv"><img src="i/logo-biskery.jpg" alt="The Biskery logo"></div>
+    <div class="logo rv"><img src="i/logo-chinese-laundry.jpg" alt="Chinese Laundry logo"></div>
+    <div class="logo rv"><img src="i/logo-getting-clean.jpg" alt="Getting Clean logo"></div>
+    <div class="logo photo rv"><img src="i/logo-art-by-arjo.jpg" alt="Art by Arjo shop sign"></div>
+  </div>
+  <h3 class="rv" style="font-size:26px;margin-top:40px">Products we've created content for</h3>
+  <div class="prod rv"><span class="tag">Philips travel adapter</span><span class="tag">BRITA filter jug</span><span class="tag">Too Good To Go</span><span class="tag">MagSafe tripod</span></div>
+</div></section>
+
+<style>
 #feedback{background:var(--sky)}
 .fb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:30px}
 blockquote{margin:0;background:var(--paper);border-radius:26px;padding:clamp(26px,4vw,48px);font:500 clamp(22px,2.4vw,30px)/1.35 Fredoka,sans-serif;box-shadow:0 20px 40px -26px #4a2e1bb0;position:relative}
@@ -215,7 +240,7 @@ blockquote footer{font:800 16px Nunito,sans-serif;color:var(--soft);margin-top:1
     </div>
     <div class="rshots rv"><img src="i/shot-metrics-overview.jpg" alt="Instagram Reel insights summary"><img src="i/shot-metrics-audience.jpg" alt="Instagram Reel insights audience"></div>
   </div>
-  <p class="src rv">Source: Instagram Reel insights, November 2026.</p>
+  <p class="src rv">Source: Instagram Reel insights, November 2026 · <a href="https://www.instagram.com/fusionugc/" target="_blank" rel="noopener">see the post on @fusionugc</a></p>
 </div></section>
 
 <style>
@@ -244,7 +269,7 @@ footer.f{text-align:center;padding:22px;font-size:14px;color:var(--soft)}
 <section class="band" id="contact"><div class="wrap">
   <img class="rv" src="i/logo.jpg" alt="">
   <h2 class="rv">Let's create content your customers trust.</h2>
-  <div class="ct rv"><span>Fusion4ugc@gmail.com</span><a href="https://www.instagram.com/fusionugc/">Instagram @fusionugc</a><span>Leeds, UK</span></div>
+  <div class="ct rv"><a href="mailto:Fusion4ugc@gmail.com">Fusion4ugc@gmail.com</a><a href="https://www.instagram.com/fusionugc/" target="_blank" rel="noopener">Instagram @fusionugc</a><span>Leeds, UK</span></div>
 </div></section>
 <footer class="f">FUSION UGC studio · LUBS5483 group portfolio · 2026</footer>
 
@@ -263,22 +288,23 @@ const team=[
   {n:'Mahak',lead:true,r:['Team leader','Client outreach','Social media publishing']}];
 document.getElementById('teamGrid').innerHTML=team.map(t=>`<div class="card rv"><div class="av">${t.n[0].toUpperCase()}</div><h3>${t.n}</h3><div class="tags">${t.r.map((x,i)=>`<span class="tag${t.lead&&i===0?' lead':''}">${x}</span>`).join('')}</div></div>`).join('');
 
-const types=[['Problem–solution',1],['Product demo',1],['Unboxing / first impression',1],['Testimonial',1],['Lifestyle',0]];
+const types=[['Problem–solution',1],['Product demo',1],['Unboxing / first impression',1],['Testimonial',1],['Lifestyle',1]];
 document.getElementById('types').innerHTML=types.map(([t,d])=>`<span class="${d?'done':''}"><i>${d?'●':'○'}</i>${t}${d?'':' · coming soon'}</span>`).join('');
 
 const ico='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>';
-const card=v=>v.soon
+const card=v=>v.still
+ ?`<div class="vid rv"><div class="frame"><img src="i/poster-${v.f}.jpg" alt="${v.b}" loading="lazy"></div><div class="cap"><span class="ty">${v.t}</span><div class="br">${v.b}</div><div class="by">by ${v.by}</div></div></div>`
+ :v.soon
  ?`<div class="vid rv"><div class="frame soon">Coming soon</div><div class="cap"><span class="ty">${v.t}</span><div class="br">${v.b}</div><div class="by">by ${v.by}</div></div></div>`
  :`<div class="vid rv"><div class="frame${v.w?' wide':''}" data-src="v/${v.f}.mp4"><img src="i/poster-${v.f}.jpg" alt="${v.b}" loading="lazy"><button class="play" aria-label="Play ${v.b}">${ico}</button></div>${v.t?`<div class="cap"><span class="ty">${v.t}</span><div class="br">${v.b}</div><div class="by">by ${v.by}</div></div>`:''}</div>`;
 document.getElementById('g1').innerHTML=[
   {f:'adapter',t:'PROBLEM–SOLUTION',b:'Philips travel adapter – one adapter for every socket',by:'Yang Li'},
   {f:'magsafe',t:'PRODUCT DEMO',b:'MagSafe tripod – set up a shot in seconds',by:'Emily'},
   {f:'too-good-to-go',t:'UNBOXING / FIRST IMPRESSION',b:'Too Good To Go – a surprise bag, first look',by:'mini'},
-  {soon:1,t:'LIFESTYLE',b:'Lifestyle video',by:'Emily'}].map(card).join('');
+  {f:'brita',still:1,t:'LIFESTYLE',b:'BRITA filter jug – fresher-tasting tap water',by:'Emily'}].map(card).join('');
 document.getElementById('g2').innerHTML=[
   {f:'biskery-visit',t:'TESTIMONIAL',b:'The Biskery (Leeds bakery) – I got my photo printed on a biscuit',by:'Yang Li'},
-  {f:'chinese-laundry',t:'PRODUCT DEMO',b:'Chinese Laundry (Leeds shop) – one store, different style',by:'mini'},
-  {soon:1,t:'TESTIMONIAL',b:'Soap',by:'Emily'}].map(card).join('');
+  {f:'chinese-laundry',t:'PRODUCT DEMO',b:'Chinese Laundry (Leeds shop) – one store, different style',by:'mini'}].map(card).join('');
 document.getElementById('aiVid').innerHTML=card({f:'biskery-ai',w:1,b:'AI-generated ad for The Biskery'})+'<div class="cap"><span class="ty">AI-GENERATED AD</span><div class="br">The Biskery – "A little taste of home"</div><div class="by">by Yang Li</div></div>';
 document.getElementById('shots').innerHTML=[['ai-brief','Step 1 – AI-guided brief'],['ai-storyboard','Step 2 – fixing the storyboard against real footage'],['ai-roughcut','Step 3 – rough cut and brand placement']]
  .map(([f,c])=>`<button class="shot rv" data-full="i/shot-${f}.jpg"><img src="i/shot-${f}.jpg" alt="${c}"><span>${c}</span></button>`).join('');
